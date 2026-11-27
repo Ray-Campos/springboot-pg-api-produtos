@@ -30,4 +30,22 @@ public class ProdutoController {
 
     // DESAFIO: crie os endpoints de consulta por ID, atualização e exclusão.
     // A URI no Location do POST só terá consulta após implementar o desafio 2.
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Produto> buscarPorId(@PathVariable Long id) {
+        Produto produto = produtoService.buscarPorId(id);
+        return ResponseEntity.ok(produto);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Produto> atualizar(@PathVariable Long id, @Valid @RequestBody Produto produtoAtualizado) {
+        Produto atualizado = produtoService.atualizar(id, produtoAtualizado);
+        return ResponseEntity.ok(atualizado);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> excluir(@PathVariable Long id) {
+        produtoService.excluir(id);
+        return ResponseEntity.noContent().build();
+    }
 }

@@ -27,6 +27,27 @@ public class ProdutoService {
     }
 
     // DESAFIO 2: buscar pelo ID e tratar produto inexistente.
+    @Transactional(readOnly = true)
+    public Produto buscarPorId(Long id) {
+        return produtoRepository.findById(id).orElseThrow(() -> new RuntimeException("Produto não encontrado com ID: " + id));
+    }
+
     // DESAFIO 3: atualizar um produto existente mantendo seu ID.
+    @Transactional
+    public Produto atualizar(Long id, Produto produtoAtualizado) {
+        Produto produtoExistente = produtoRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Produto não encontrado com ID: " + id));
+        produtoExistente.setNome(produtoAtualizado.getNome());
+        produtoExistente.setPreco(produtoAtualizado.getPreco());
+        produtoExistente.setQuantidade(produtoAtualizado.getQuantidade());
+        return produtoRepository.save(produtoExistente);
+    }
+
     // DESAFIO 4: excluir um produto e tratar produto inexistente.
+    @Transactional
+    public void excluir(Long id) {
+        Produto produtoExistente = produtoRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Produto não encontrado com ID: " + id));
+        produtoRepository.delete(produtoExistente);
+    }
 }

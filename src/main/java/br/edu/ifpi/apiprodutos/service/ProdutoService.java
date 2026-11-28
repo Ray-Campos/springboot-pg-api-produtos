@@ -3,12 +3,14 @@ package br.edu.ifpi.apiprodutos.service;
 import java.util.List;
 import br.edu.ifpi.apiprodutos.model.Produto;
 import br.edu.ifpi.apiprodutos.repository.ProdutoRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.data.domain.Sort;
 
 @Service
 public class ProdutoService {
+    @Autowired
     private final ProdutoRepository produtoRepository;
 
     public ProdutoService(ProdutoRepository produtoRepository) {
@@ -49,5 +51,9 @@ public class ProdutoService {
         Produto produtoExistente = produtoRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Produto não encontrado com ID: " + id));
         produtoRepository.delete(produtoExistente);
+    }
+
+    public List<Produto> filtrarPorPreco(Double min, Double max) {
+        return produtoRepository.buscarPorFaixaDePreco(min, max);
     }
 }

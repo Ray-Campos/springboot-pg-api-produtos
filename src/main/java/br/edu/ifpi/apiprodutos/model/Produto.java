@@ -39,4 +39,6 @@ public class Produto {
     public void setQuantidade(Integer quantidade) { this.quantidade = quantidade; }
 
     // DESAFIO: adicione dois atributos do negócio escolhido e seus acessores.
+    private boolean destaque;
+    public boolean isDestaque() { return destaque; }
 }

@@ -5,12 +5,14 @@ import java.util.List;
 import br.edu.ifpi.apiprodutos.model.Produto;
 import br.edu.ifpi.apiprodutos.service.ProdutoService;
 import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/produtos")
 public class ProdutoController {
+    @Autowired
     private final ProdutoService produtoService;
 
     public ProdutoController(ProdutoService produtoService) {
@@ -47,5 +49,14 @@ public class ProdutoController {
     public ResponseEntity<Void> excluir(@PathVariable Long id) {
         produtoService.excluir(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/filtro-preco")
+    public ResponseEntity<List<Produto>> buscarPorFaixaDePreco(
+            @RequestParam Double min,
+            @RequestParam Double max) {
+
+        List<Produto> produtos = produtoService.filtrarPorPreco(min, max);
+        return ResponseEntity.ok(produtos);
     }
 }

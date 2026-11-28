@@ -29,6 +29,14 @@ public class Produto {
     @Column(nullable = false)
     private Integer quantidade;
 
+    @NotNull(message = "O destaque é obrigatório")
+    @Column(nullable = false)
+    private boolean destaque;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private ProdutoEnum tamanho;
+
     public Produto() {}
     public Long getId() { return id; }
     public String getNome() { return nome; }
@@ -37,8 +45,6 @@ public class Produto {
     public void setPreco(BigDecimal preco) { this.preco = preco; }
     public Integer getQuantidade() { return quantidade; }
     public void setQuantidade(Integer quantidade) { this.quantidade = quantidade; }
-
-    // DESAFIO: adicione dois atributos do negócio escolhido e seus acessores.
-    private boolean destaque;
     public boolean isDestaque() { return destaque; }
+    public ProdutoEnum getTamanho() { return tamanho; }
 }
